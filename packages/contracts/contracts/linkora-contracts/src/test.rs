@@ -1089,7 +1089,10 @@ fn test_batch_unfollow_preserves_other_edges() {
     assert_eq!(graph(&alice), (outgoing, incoming.clone()));
     let retained_before = graph(&retained);
     let outsider_before = graph(&outsider);
-    assert_eq!(retained_before.1, vec![&env, alice.clone(), outsider.clone()]);
+    assert_eq!(
+        retained_before.1,
+        vec![&env, alice.clone(), outsider.clone()]
+    );
     assert_eq!(outsider_before.0, vec![&env, retained.clone()]);
 
     client.batch_unfollow(&alice, &vec![&env, bob.clone(), carol.clone()]);
